@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"D:/EAG/EAG/Class 23 May/Solution2_SymptomSage/sandbox/conditions\")",
+      "Bash(mkdir -p \"D:/EAG/EAG/Class 23 May/Solution2_SymptomSage/state/artifacts\")",
+      "Bash(mkdir -p \"D:/EAG/EAG/Class 23 May/Solution2_SymptomSage/traces/base\")",
+      "Bash(mkdir -p \"D:/EAG/EAG/Class 23 May/Solution2_SymptomSage/traces/custom\")",
+      "Bash(mkdir -p \"D:/EAG/EAG/Class 23 May/Solution2_SymptomSage/logs\")",
+      "Bash(gh auth *)",
+      "Bash(uv --version)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
