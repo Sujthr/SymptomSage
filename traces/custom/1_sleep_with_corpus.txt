@@ -1,0 +1,130 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run 3ae20fe0 ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  I keep waking up around 3 AM and cannot fall back asleep. I feel tired     │
+│  all day but get a second wind in the evening. What conditions in your      │
+│  knowledge base could explain this?                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-30 06:31:43,361 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+[memory.remember] classifier failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); falling back to fact-write
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:04df877f     query the medical knowledge base for conditions      │
+│                        associated with early morning awakening,             │
+│                        difficulty returning to sleep, daytime fatigue,      │
+│                        and evening energy surge                             │
+│   ○     g:471f57ae     synthesise answer listing possible conditions and    │
+│                        include a medical disclaimer that this is            │
+│                        information, not medical advice                      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: search_knowledge({"k": 10, "query": "early morning 
+awakening difficulty returning to sleep daytime fatigue evening en)
+2026-05-30 06:34:09,193 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 06:34:09,194 [INFO] symptomsage.mcp: search_knowledge: query='early morning awakening difficulty returning to sleep daytime fatigue evening energy surge' k=10
+2026-05-30 06:34:11,649 [INFO] httpx: HTTP Request: GET http://localhost:8107/v1/routers "HTTP/1.1 200 OK"
+2026-05-30 06:34:17,286 [INFO] httpx: HTTP Request: POST http://localhost:8107/v1/embed "HTTP/1.1 200 OK"
+2026-05-30 06:34:17,341 [INFO] symptomsage.mcp: search_knowledge: returned 10 items
+  ⚡ Action     →  preview: {   "id": "mem:4ef98725",   "descriptor": "I keep 
+waking up around 3 AM and cannot fall back asleep. I feel...  +artifact 
+art:18cbdd9af85b9e09
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+  + Exception Group Traceback (most recent call last):
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 338, in <module>
+  |     main()
+  |     ~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 334, in main
+  |     asyncio.run(run(query))
+  |     ~~~~~~~~~~~^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 241, in run
+  |     async with stdio_client(server_params) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 242, in run
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\shared\session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 260, in run
+      |     obs = await _call_with_retry(perception.observe, query, hits, history, prior_goals, run_id)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 51, in _call_with_retry
+      |     return fn(*args, **kwargs)
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\perception.py", line 133, in observe
+      |     reply = LLM().chat(
+      |         prompt=prompt,
+      |     ...<8 lines>...
+      |         temperature=1.0,
+      |     )
+      |   File "D:\EAG\EAG\Class 23 May\LLMGateway\llm_gatewayV7\client.py", line 35, in chat
+      |     r.raise_for_status()
+      |     ~~~~~~~~~~~~~~~~~~^^
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+      |     raise HTTPStatusError(message, request=request, response=self)
+      | httpx.HTTPStatusError: Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/chat'
+      | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+      +------------------------------------

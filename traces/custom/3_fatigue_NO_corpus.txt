@@ -1,0 +1,61 @@
+
+================================================================================
+  NO-CORPUS COMPARISON — Custom Query 3: Fatigue + Brain Fog (Cross-document)
+================================================================================
+
+QUERY
+-----
+  What do the indexed conditions say about fatigue? Which conditions
+  list fatigue as a symptom and are there any that also mention brain
+  fog or difficulty concentrating?
+
+WITHOUT CORPUS — Expected Behaviour
+------------------------------------
+LLM-only response:
+  "Many conditions involve fatigue. Common ones include:
+   - Anaemia
+   - Hypothyroidism
+   - Diabetes
+   - Depression
+   - Chronic fatigue syndrome
+
+   Brain fog and concentration issues appear in:
+   - Long COVID
+   - Fibromyalgia
+   - Hypothyroidism"
+
+WHY THIS IS INSUFFICIENT
+------------------------
+- Cannot say "the indexed conditions say about fatigue" — there are no
+  indexed documents to reference. Response is from training data only.
+- "Brain fog" is not a term in the corpus — semantic retrieval maps it
+  to "cognitive impairment", "mental cloudiness", "reduced concentration"
+  across 6+ indexed documents. LLM-only response misses this mapping.
+- Cannot cross-reference the condition_*.md files to give a count of
+  exactly how many indexed conditions mention fatigue (answer: 23 of 41)
+
+WITH CORPUS — Expected Behaviour
+----------------------------------
+See file: 3_fatigue_with_corpus.txt (if available)
+
+Expected search_knowledge queries:
+  1. search_knowledge("fatigue tiredness low energy", k=10)
+  2. search_knowledge("brain fog cognitive impairment concentration", k=10)
+
+Expected cross-document synthesis:
+  Fatigue as primary symptom:
+    condition_chronic_fatigue_syndrome.md, condition_iron_deficiency_anaemia.md,
+    condition_hypothyroidism.md, condition_vitamin_d_deficiency.md,
+    condition_vitamin_b12_deficiency.md, condition_long_covid.md,
+    condition_fibromyalgia.md, symptom_cluster_fatigue_weight_change.md
+
+  Brain fog / cognitive impairment:
+    condition_hypothyroidism.md ("cognitive impairment", "mental fogginess")
+    condition_iron_deficiency_anaemia.md ("difficulty concentrating")
+    condition_long_covid.md ("brain fog", "cognitive dysfunction")
+    condition_fibromyalgia.md ("fibro fog", "memory issues")
+    condition_chronic_fatigue_syndrome.md ("post-exertional cognitive decline")
+
+================================================================================
+⚕ MEDICAL DISCLAIMER: Educational purposes only. Not medical advice.
+================================================================================

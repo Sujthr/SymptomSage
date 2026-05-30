@@ -1,0 +1,243 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run 158b7d47 ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  Read the file sandbox/conditions/condition_type2_diabetes.md and           │
+│  summarize the main symptoms listed.                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-30 05:09:10,708 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: read_file({"path": 
+"sandbox/conditions/condition_type2_diabetes.md"})
+2026-05-30 05:09:41,539 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+  ⚡ Action     → Error executing tool read_file: [Errno 2] No such file or 
+directory: 'D:\\EAG\\EAG\\Class 23 
+May\\Solution2_SymptomSage\\sandbox\\sandbox\\conditions\\condition...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: read_file({"path": 
+"sandbox/conditions/condition_type2_diabetes.md"})
+2026-05-30 05:10:39,959 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+  ⚡ Action     → Error executing tool read_file: [Errno 2] No such file or 
+directory: 'D:\\EAG\\EAG\\Class 23 
+May\\Solution2_SymptomSage\\sandbox\\sandbox\\conditions\\condition...
+
+─── Iteration 3 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: read_file({"path": 
+"conditions/condition_type2_diabetes.md"})
+2026-05-30 05:11:37,904 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:11:37,905 [INFO] symptomsage.mcp: read_file: conditions/condition_type2_diabetes.md (4455 bytes)
+  ⚡ Action     →  preview: {   "path": 
+"conditions/condition_type2_diabetes.md",   "size_bytes": 4455,   "content": "#
+Type 2 Diabetes...  +artifact art:0328576e9444a01e
+
+─── Iteration 4 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer +art                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  📎 Attaching art:0328576e9444a01e (4638 bytes)
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "The main symptoms of Type 2
+diabetes include increased thirst (polydipsia) and frequent ur)
+2026-05-30 05:12:36,328 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:12:36,328 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 5 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer +art                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  📎 Attaching art:0328576e9444a01e (4638 bytes)
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "Main symptoms of Type 2 
+Diabetes include increased thirst (polydipsia) and frequent urinat)
+2026-05-30 05:15:07,663 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:15:07,664 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+
+─── Iteration 6 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: list_dir({"path": "sandbox/conditions"})
+2026-05-30 05:18:16,622 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+  ⚡ Action     → Error executing tool list_dir: [WinError 3] The system cannot
+find the path specified: 'D:\\EAG\\EAG\\Class 23 
+May\\Solution2_SymptomSage\\sandbox\\sandbox\\con...
+
+─── Iteration 7 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "The main symptoms of 
+Type\u202f2 diabetes include increased thirst (polydipsia), frequent )
+2026-05-30 05:21:30,425 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:21:30,425 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 8 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:35f150f0     Read the file                                        │
+│                        sandbox/conditions/condition_type2_diabetes.md       │
+│   ○     g:838113b2     Summarize the main symptoms listed and answer with   │
+│                        a medical disclaimer                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  + Exception Group Traceback (most recent call last):
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 338, in <module>
+  |     main()
+  |     ~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 334, in main
+  |     asyncio.run(run(query))
+  |     ~~~~~~~~~~~^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 241, in run
+  |     async with stdio_client(server_params) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 242, in run
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\shared\session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 288, in run
+      |     out = await _call_with_retry(decision.next_step, goal, hits, attached, history, tools_for_decision)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 51, in _call_with_retry
+      |     return fn(*args, **kwargs)
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\decision.py", line 129, in next_step
+      |     reply = LLM().chat(
+      |         prompt=prompt,
+      |     ...<6 lines>...
+      |         max_tokens=2048,
+      |     )
+      |   File "D:\EAG\EAG\Class 23 May\LLMGateway\llm_gatewayV7\client.py", line 35, in chat
+      |     r.raise_for_status()
+      |     ~~~~~~~~~~~~~~~~~~^^
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+      |     raise HTTPStatusError(message, request=request, response=self)
+      | httpx.HTTPStatusError: Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/chat'
+      | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+      +------------------------------------

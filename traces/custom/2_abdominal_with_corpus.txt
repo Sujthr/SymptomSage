@@ -1,0 +1,58 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run 1e0e784b ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  My stomach makes gurgling noises after eating and then I get a dull ache   │
+│  that moves around — it is hard to say exactly where. This has been         │
+│  happening for three weeks.                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-30 07:23:08,141 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:0014a502     query the medical knowledge base                     │
+│   ○     g:24b97258     synthesise the answer with a medical disclaimer      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: search_knowledge({"query": "abdominal pain and 
+bloating", "k": 5})
+2026-05-30 07:26:34,188 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 07:26:34,189 [INFO] symptomsage.mcp: search_knowledge: query='abdominal pain and bloating' k=5
+2026-05-30 07:26:36,535 [INFO] httpx: HTTP Request: GET http://localhost:8107/v1/routers "HTTP/1.1 200 OK"
+2026-05-30 07:26:41,720 [INFO] httpx: HTTP Request: POST http://localhost:8107/v1/embed "HTTP/1.1 200 OK"
+2026-05-30 07:26:41,741 [INFO] symptomsage.mcp: search_knowledge: returned 5 items
+  ⚡ Action     → {   "id": "mem:7b3aebae",   "descriptor": " (Irritable Bowel 
+Syndrome):** - Most common cause of chronic abd...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved

@@ -1,0 +1,52 @@
+
+================================================================================
+  NO-CORPUS COMPARISON — Custom Query 4: OTC Inflammation (Cross-document)
+================================================================================
+
+QUERY
+-----
+  For conditions that involve inflammation as a core mechanism,
+  what do the indexed drug class articles say about which OTC
+  options might help, and which conditions warn against them?
+
+WITHOUT CORPUS — Expected Behaviour
+------------------------------------
+LLM-only response:
+  "NSAIDs (ibuprofen, naproxen) help with inflammatory conditions.
+   However, they are contraindicated in peptic ulcers, kidney disease,
+   and should be used cautiously in cardiovascular conditions.
+   Paracetamol/acetaminophen is safer for many patients."
+
+WHY THIS IS INSUFFICIENT
+------------------------
+- Cannot say "the indexed drug class articles say" — there are no drug_class_*.md
+  documents accessible without the corpus
+- Misses the specific cross-referencing between:
+    drug_class_nsaids.md (contraindications list)
+    condition_gerd.md (NSAIDs worsen GERD)
+    condition_ulcerative_colitis.md (NSAIDs can trigger flares)
+    condition_crohns_disease.md (NSAID precautions)
+    condition_hypertension.md (NSAID-BP interaction)
+    condition_chronic_kidney_disease.md (NSAID nephrotoxicity)
+- Cannot synthesise the antacid / NSAID interaction from drug_class_antacids.md
+- Generic answer vs. corpus answer with specific condition×drug matrix
+
+WITH CORPUS — Expected Behaviour
+----------------------------------
+See file: 4_otc_inflammation_with_corpus.txt (if available)
+
+Expected multi-document retrieval:
+  1. search_knowledge("inflammation mechanism OTC treatment", k=10)
+  2. search_knowledge("NSAIDs contraindications conditions", k=10)
+
+Retrieved from 3-4 drug class + condition documents:
+  drug_class_nsaids.md → ibuprofen, naproxen, aspirin, diclofenac gel
+  drug_class_antacids.md → H2RAs, PPIs for GERD-NSAID combo
+  condition_rheumatoid_arthritis.md → inflammation core, NSAIDs first-line
+  condition_osteoarthritis.md → topical NSAIDs preferred (less systemic risk)
+  condition_gerd.md → "NSAIDs aggravate reflux; avoid or use with PPI"
+  condition_ulcerative_colitis.md → "NSAIDs may trigger flares; avoid"
+
+================================================================================
+⚕ MEDICAL DISCLAIMER: Educational purposes only. Not medical advice.
+================================================================================

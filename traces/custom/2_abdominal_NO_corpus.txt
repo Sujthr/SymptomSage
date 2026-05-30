@@ -1,0 +1,56 @@
+
+================================================================================
+  NO-CORPUS COMPARISON — Custom Query 2: Abdominal Pain (Metaphorical)
+================================================================================
+
+QUERY
+-----
+  My stomach makes gurgling noises after eating and then I get a dull
+  ache that moves around — it is hard to say exactly where. This has
+  been happening for three weeks.
+
+WITHOUT CORPUS — Expected Behaviour
+------------------------------------
+LLM-only response:
+  "Gurgling sounds (borborygmi) after eating with diffuse abdominal pain
+   lasting 3 weeks may suggest:
+   - Irritable Bowel Syndrome (IBS)
+   - Food intolerance (lactose, gluten)
+   - Gastritis or dyspepsia
+   - Intestinal gas
+   See a doctor if symptoms persist."
+
+WHY THIS IS INSUFFICIENT
+------------------------
+- No cross-referencing with the indexed symptom cluster document
+  (symptom_cluster_abdominal_pain.md) which details red flags
+- No distinction between functional vs. inflammatory causes from corpus
+- No mention of specific diagnostics (colonoscopy, H. pylori testing)
+  that are mentioned in condition_ibs.md and condition_crohns_disease.md
+- "Moves around" (migratory pain) not mapped to specific conditions from
+  condition_gallstones.md (right upper quadrant) or condition_ibs.md
+
+WITH CORPUS — What SymptomSage Actually Returns
+------------------------------------------------
+See file: 2_abdominal_with_corpus.txt
+
+Expected search_knowledge query (semantic translation):
+  "borborygmi postprandial diffuse abdominal discomfort migratory pain"
+  OR "gurgling stomach noises after eating dull ache moving"
+
+Expected retrieved chunks from:
+  - condition_ibs.md: borborygmi, diffuse cramping, postprandial symptoms
+  - condition_dyspepsia.md: postprandial discomfort, bloating
+  - condition_gerd.md: after-meal symptoms, referred pain
+  - symptom_cluster_abdominal_pain.md: migratory pain red flags
+
+RETRIEVAL DELTA
+---------------
+User phrase "gurgling noises" → corpus term "borborygmi" (0 keyword matches)
+User phrase "dull ache that moves around" → corpus term "migratory abdominal pain"
+  → Without vector RAG: 0 articles retrieved
+  → With vector RAG at cosine ~0.78: IBS, Dyspepsia, Gallstones retrieved
+
+================================================================================
+⚕ MEDICAL DISCLAIMER: Educational purposes only. Not medical advice.
+================================================================================

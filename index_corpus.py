@@ -117,7 +117,7 @@ def main() -> int:
     if _RICH and console:
         console.print(Panel(
             "[bold cyan]SymptomSage Corpus Indexer[/bold cyan]\n"
-            "[dim]52 medical documents → FAISS vector index[/dim]",
+            "[dim]52 medical documents -> FAISS vector index[/dim]",
             border_style="cyan",
         ))
     else:

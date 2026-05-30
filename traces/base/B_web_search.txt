@@ -1,0 +1,186 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run 82dc49c5 ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  Search the web for the latest research on Type 2 Diabetes symptoms and     │
+│  treatment.                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-30 04:52:31,622 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:56a73c50     search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment                      │
+│   ○     g:f117e500     synthesise the answer with a medical disclaimer      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "latest research Type 2 
+Diabetes symptoms treatment 2024", "max_results": 5})
+2026-05-30 04:53:29,159 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 04:53:29,160 [INFO] symptomsage.mcp: web_search: query='latest research Type 2 Diabetes symptoms treatment 2024' max_results=5
+2026-05-30 04:53:30,839 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=latest+research+Type+2+Diabetes+symptoms+treatment+2024&limit=1 200
+2026-05-30 04:53:30,882 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=latest%20research%20Type%202%20Diabetes%20symptoms%20treatment%202024 200
+2026-05-30 04:53:31,610 [INFO] primp: response: https://www.startpage.com/ 200
+2026-05-30 04:53:32,360 [INFO] primp: response: https://www.startpage.com/sp/search 200
+2026-05-30 04:53:32,590 [INFO] symptomsage.mcp: web_search: DDG returned 5 results
+  ⚡ Action     → {   "title": "5 Breakthrough Clinical Trials Bringing New 
+Insights to Diabetes Care",   "url": 
+"https://trialx.com/5-breakthrough-clinical-trials-bringing-new-i...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:56a73c50     search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment                      │
+│   ○     g:f117e500     synthesise the answer with a medical disclaimer      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "Based on the indexed 
+knowledge base, Type 1 diabetes is an autoimmune condition where the )
+2026-05-30 04:54:20,162 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 04:54:20,163 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 3 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:ecef6c88     Search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment.                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: fetch_url({"timeout": 20, "url": 
+"https://trialx.com/5-breakthrough-clinical-trials-bringing-new-insights-to-d)
+2026-05-30 04:55:37,626 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 04:55:37,627 [INFO] symptomsage.mcp: fetch_url: https://trialx.com/5-breakthrough-clinical-trials-bringing-new-insights-to-diabetes-care/
+[INIT]...2026-05-30 04:55:43,457 [ERROR] symptomsage.mcp: fetch_url: crawl4ai failed (UnicodeEncodeError('charmap', '. \u2192 Crawl4AI ', 2, 3, 'character maps to <undefined>')), trying httpx fallback
+2026-05-30 04:55:43,988 [INFO] httpx: HTTP Request: GET https://trialx.com/5-breakthrough-clinical-trials-bringing-new-insights-to-diabetes-care/ "HTTP/1.1 200 OK"
+  ⚡ Action     →  preview: {   "status": 200,   "content_type": "text/plain", 
+"length_bytes": 49539,   "text": "Clinical Trial Awar...  +artifact 
+art:3133af54909d6a60
+
+─── Iteration 4 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:55bc4f7c     Search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment.                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "Recent research highlighted
+in a November 2025 article outlines five breakthrough clinical)
+2026-05-30 04:57:16,587 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 04:57:16,587 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+
+─── Iteration 5 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:72a57f6b     Search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment.                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "latest research Type 2 
+Diabetes symptoms treatment 2024 2025", "max_results": 5})
+2026-05-30 04:57:52,614 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 04:57:52,614 [INFO] symptomsage.mcp: web_search: query='latest research Type 2 Diabetes symptoms treatment 2024 2025' max_results=5
+2026-05-30 04:57:53,232 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=latest%20research%20Type%202%20Diabetes%20symptoms%20treatment%202024%202025 200
+2026-05-30 04:57:53,856 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=latest+research+Type+2+Diabetes+symptoms+treatment+2024+2025&limit=1 200
+2026-05-30 04:57:53,998 [INFO] httpx: HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-05-30 04:57:54,478 [INFO] primp: response: https://search.yahoo.com/search;_ylt=di6kQs904NclFNFzUdFixmFO;_ylu=XzfZB0d97xclbgivn0q5vCPoxUVNCFJqk22ygNmq7zy4IoQ?p=latest+research+Type+2+Diabetes+symptoms+treatment+2024+2025 200
+2026-05-30 04:57:55,254 [INFO] symptomsage.mcp: web_search: DDG returned 5 results
+  ⚡ Action     → {   "title": "Type 2 diabetes mellitus – conventional 
+therapies and future ...",   "url": 
+"https://www.sciencedirect.com/science/article/pii/S2405580825001244",...
+
+─── Iteration 6 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:72a57f6b     Search the web for the latest research on Type 2     │
+│                        Diabetes symptoms and treatment.                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  All 1 goals satisfied
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x000001A809EFFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x000001A809EFFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0x000001A809EFDF80>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 135, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 74, in __repr__
+    info.append(f'stdin={stdin.pipe}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+
+──────────────────────────────── Final Answer ─────────────────────────────────
+┌─────────────────────────── SymptomSage Response ────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘

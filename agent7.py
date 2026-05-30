@@ -38,6 +38,26 @@ import perception
 from gateway import ensure_gateway
 from schemas import Goal
 
+_RETRY_CODES = ("502", "503", "500", "504")
+_RETRY_DELAY = 35.0
+_RETRY_MAX = 3
+
+
+async def _call_with_retry(fn, *args, **kwargs):
+    """Async-safe retry wrapper: uses asyncio.sleep so the MCP session stays alive."""
+    last_exc: Exception | None = None
+    for attempt in range(_RETRY_MAX):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as e:
+            if any(code in str(e) for code in _RETRY_CODES):
+                last_exc = e
+                if attempt < _RETRY_MAX - 1:
+                    await asyncio.sleep(_RETRY_DELAY)
+                    continue
+            raise
+    raise last_exc  # type: ignore[misc]
+
 MCP_SERVER = Path(__file__).parent / "mcp_server.py"
 MAX_ITERATIONS = 20
 
@@ -237,7 +257,7 @@ async def run(query: str) -> str:
                 hits = memory.read(query, history)
                 _print_memory(len(hits))
 
-                obs = perception.observe(query, hits, history, prior_goals, run_id)
+                obs = await _call_with_retry(perception.observe, query, hits, history, prior_goals, run_id)
                 prior_goals = obs.goals
                 _print_goals(obs.goals)
 
@@ -265,7 +285,7 @@ async def run(query: str) -> str:
                     else:
                         print(f"[attach]        {goal.attach_artifact_id} ({len(blob)} bytes)")
 
-                out = decision.next_step(goal, hits, attached, history, tools_for_decision)
+                out = await _call_with_retry(decision.next_step, goal, hits, attached, history, tools_for_decision)
 
                 if out.is_answer:
                     _print_decision_answer(out.answer)

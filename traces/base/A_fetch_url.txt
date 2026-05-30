@@ -1,0 +1,401 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run c68e0330 ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  Fetch the page at https://en.wikipedia.org/wiki/Claude_Shannon and tell    │
+│  me the three most important contributions Claude Shannon made to           │
+│  information theory.                                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-29 14:23:26,847 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "Claude Shannon Wikipedia", 
+"max_results": 1})
+2026-05-29 14:23:55,076 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:23:55,077 [INFO] symptomsage.mcp: web_search: query='Claude Shannon Wikipedia' max_results=1
+2026-05-29 14:23:58,204 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Claude%20Shannon%20Wikipedia 200
+2026-05-29 14:23:58,839 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=Claude+Shannon+Wikipedia&limit=1 200
+2026-05-29 14:23:59,446 [INFO] primp: response: https://www.startpage.com/ 200
+2026-05-29 14:24:00,262 [INFO] primp: response: https://www.startpage.com/sp/search 200
+2026-05-29 14:24:00,459 [INFO] symptomsage.mcp: web_search: DDG returned 1 results
+  ⚡ Action     → {   "title": "Claude Shannon - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon",   "snippet": "Claude Elwood 
+Shannon (April 30, 1916 – Februa...
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: fetch_url({"url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon"})
+2026-05-29 14:24:34,429 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:24:34,429 [INFO] symptomsage.mcp: fetch_url: https://en.wikipedia.org/wiki/Claude_Shannon
+[INIT]...2026-05-29 14:24:51,547 [ERROR] symptomsage.mcp: fetch_url: crawl4ai failed (UnicodeEncodeError('charmap', '. \u2192 Crawl4AI ', 2, 3, 'character maps to <undefined>')), trying httpx fallback
+2026-05-29 14:24:52,169 [INFO] httpx: HTTP Request: GET https://en.wikipedia.org/wiki/Claude_Shannon "HTTP/1.1 403 Forbidden"
+2026-05-29 14:24:52,170 [ERROR] symptomsage.mcp: fetch_url: httpx fallback also failed (HTTPStatusError("Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Claude_Shannon'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"))
+  ⚡ Action     → Error executing tool fetch_url: Client error '403 Forbidden' 
+for url 'https://en.wikipedia.org/wiki/Claude_Shannon' For more information 
+check: https://develope...
+
+─── Iteration 3 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: fetch_url({"url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon"})
+2026-05-29 14:25:20,955 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:25:20,956 [INFO] symptomsage.mcp: fetch_url: https://en.wikipedia.org/wiki/Claude_Shannon
+[INIT]...2026-05-29 14:25:21,385 [ERROR] symptomsage.mcp: fetch_url: crawl4ai failed (UnicodeEncodeError('charmap', '. \u2192 Crawl4AI ', 2, 3, 'character maps to <undefined>')), trying httpx fallback
+2026-05-29 14:25:21,988 [INFO] httpx: HTTP Request: GET https://en.wikipedia.org/wiki/Claude_Shannon "HTTP/1.1 403 Forbidden"
+2026-05-29 14:25:21,989 [ERROR] symptomsage.mcp: fetch_url: httpx fallback also failed (HTTPStatusError("Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Claude_Shannon'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"))
+  ⚡ Action     → Error executing tool fetch_url: Client error '403 Forbidden' 
+for url 'https://en.wikipedia.org/wiki/Claude_Shannon' For more information 
+check: https://develope...
+
+─── Iteration 4 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────── Decision — Answer ─────────────────────────────┐
+│ I am unable to fetch the Wikipedia page for Claude Shannon directly due to  │
+│ a "403 Forbidden" error when attempting to access the URL. This often       │
+│ indicates that the website is blocking automated access.                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+─── Iteration 5 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "Claude Shannon contributions 
+to information theory", "max_results": 3})
+2026-05-29 14:26:40,377 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:26:40,378 [INFO] symptomsage.mcp: web_search: query='Claude Shannon contributions to information theory' max_results=3
+2026-05-29 14:26:40,800 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=Claude+Shannon+contributions+to+information+theory&limit=1 200
+2026-05-29 14:26:40,973 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Claude%20Shannon%20contributions%20to%20information%20theory 200
+2026-05-29 14:26:42,218 [INFO] primp: response: https://yandex.com/search/site/?text=Claude+Shannon+contributions+to+information+theory&web=1&searchid=1057133 200
+2026-05-29 14:26:42,320 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "Claude Shannon - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon",   "snippet": "Claude Elwood 
+Shannon was an American mathemat...
+
+─── Iteration 6 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "Claude Shannon's three most 
+important contributions to information theory", "max_results")
+2026-05-29 14:27:19,797 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:27:19,797 [INFO] symptomsage.mcp: web_search: query="Claude Shannon's three most important contributions to information theory" max_results=3
+2026-05-29 14:27:20,330 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=Claude+Shannon%27s+three+most+important+contributions+to+information+theory&limit=1 200
+2026-05-29 14:27:20,392 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Claude%20Shannon%27s%20three%20most%20important%20contributions%20to%20information%20theory 200
+2026-05-29 14:27:22,317 [INFO] primp: response: https://www.mojeek.com/search?q=Claude+Shannon%27s+three+most+important+contributions+to+information+theory 200
+2026-05-29 14:27:22,542 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "Claude Shannon - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon",   "snippet": "Claude Elwood 
+Shannon (April 30, 1916 – Februa...
+
+─── Iteration 7 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "Claude Shannon information 
+theory contributions summary", "max_results": 3})
+2026-05-29 14:28:15,278 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:28:15,278 [INFO] symptomsage.mcp: web_search: query='Claude Shannon information theory contributions summary' max_results=3
+2026-05-29 14:28:15,884 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Claude%20Shannon%20information%20theory%20contributions%20summary 200
+2026-05-29 14:28:16,499 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=Claude+Shannon+information+theory+contributions+summary&limit=1 200
+2026-05-29 14:28:17,179 [INFO] primp: response: https://www.google.com/search?q=Claude+Shannon+information+theory+contributions+summary&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-05-29 14:28:17,483 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "Information theory - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Information_theory",   "snippet": "The field was
+established and formaliz...
+
+─── Iteration 8 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"query": "Claude Shannon's key 
+contributions to information theory", "max_results": 3})
+2026-05-29 14:28:55,702 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:28:55,702 [INFO] symptomsage.mcp: web_search: query="Claude Shannon's key contributions to information theory" max_results=3
+2026-05-29 14:28:56,297 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Claude%20Shannon%27s%20key%20contributions%20to%20information%20theory 200
+2026-05-29 14:28:56,892 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=Claude+Shannon%27s+key+contributions+to+information+theory&limit=1 200
+2026-05-29 14:28:57,493 [INFO] primp: response: https://www.startpage.com/ 200
+2026-05-29 14:28:59,604 [INFO] primp: response: https://www.startpage.com/sp/search 200
+2026-05-29 14:29:00,763 [INFO] primp: response: https://yandex.com/search/site/?text=Claude+Shannon%27s+key+contributions+to+information+theory&web=1&searchid=4244011 200
+2026-05-29 14:29:00,837 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "Claude Shannon - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon",   "snippet": "Claude Elwood 
+Shannon was an American mathemat...
+
+─── Iteration 9 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"max_results": 3, "query": "summary of 
+Claude Shannon's key contributions to information theory"})
+2026-05-29 14:29:38,353 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:29:38,354 [INFO] symptomsage.mcp: web_search: query="summary of Claude Shannon's key contributions to information theory" max_results=3
+2026-05-29 14:29:38,933 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=summary%20of%20Claude%20Shannon%27s%20key%20contributions%20to%20information%20theory 200
+2026-05-29 14:29:39,559 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=summary+of+Claude+Shannon%27s+key+contributions+to+information+theory&limit=1 200
+2026-05-29 14:29:40,040 [INFO] primp: response: https://www.google.com/search?q=summary+of+Claude+Shannon%27s+key+contributions+to+information+theory&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-05-29 14:29:41,255 [INFO] primp: response: https://yandex.com/search/site/?text=summary+of+Claude+Shannon%27s+key+contributions+to+information+theory&web=1&searchid=3414739 200
+2026-05-29 14:29:41,343 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "Claude Shannon - Wikipedia",   "url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon",   "snippet": "Claude Elwood 
+Shannon (April 30, 1916 – Februa...
+
+─── Iteration 10 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:b994e2e9     Fetch the Wikipedia page for Claude Shannon          │
+│   ○     g:ce624480     Extract the three most important contributions       │
+│                        Claude Shannon made to information theory            │
+│   ○     g:f48cc260     Answer the question with a disclaimer                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: index_url({"url": 
+"https://en.wikipedia.org/wiki/Claude_Shannon"})
+2026-05-29 14:30:18,003 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-29 14:30:18,003 [INFO] symptomsage.mcp: index_url: https://en.wikipedia.org/wiki/Claude_Shannon
+[INIT]...2026-05-29 14:30:18,473 [WARNING] symptomsage.mcp: index_url: crawl4ai failed (UnicodeEncodeError('charmap', '. \u2192 Crawl4AI ', 2, 3, 'character maps to <undefined>')), trying httpx
+2026-05-29 14:30:19,072 [INFO] httpx: HTTP Request: GET https://en.wikipedia.org/wiki/Claude_Shannon "HTTP/1.1 403 Forbidden"
+2026-05-29 14:30:19,073 [ERROR] symptomsage.mcp: index_url: all fetch methods failed for https://en.wikipedia.org/wiki/Claude_Shannon: HTTPStatusError("Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Claude_Shannon'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403")
+  ⚡ Action     → {   "url": "https://en.wikipedia.org/wiki/Claude_Shannon",   
+"chunks_indexed": 0,   "error": "Client error '403 Forbidden' for url 
+'https://en.wikipedia.org/wik...
+
+─── Iteration 11 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0x00000111D1CADF80>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 135, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 74, in __repr__
+    info.append(f'stdin={stdin.pipe}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x00000111D1CAFBA0>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0x00000111D1CADF80>
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 135, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 74, in __repr__
+    info.append(f'stdin={stdin.pipe}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+  File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_utils.py", line 109, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+  + Exception Group Traceback (most recent call last):
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 318, in <module>
+  |     main()
+  |     ~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 314, in main
+  |     asyncio.run(run(query))
+  |     ~~~~~~~~~~~^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 221, in run
+  |     async with stdio_client(server_params) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "C:\Users\DELL\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\client\stdio\__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 222, in run
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\mcp\shared\session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\agent7.py", line 240, in run
+      |     obs = perception.observe(query, hits, history, prior_goals, run_id)
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\perception.py", line 133, in observe
+      |     reply = LLM().chat(
+      |         prompt=prompt,
+      |     ...<9 lines>...
+      |         temperature=1.0,
+      |     )
+      |   File "D:\EAG\EAG\Class 23 May\LLMGateway\llm_gatewayV7\client.py", line 35, in chat
+      |     r.raise_for_status()
+      |     ~~~~~~~~~~~~~~~~~~^^
+      |   File "D:\EAG\EAG\Class 23 May\Solution2_SymptomSage\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+      |     raise HTTPStatusError(message, request=request, response=self)
+      | httpx.HTTPStatusError: Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/chat'
+      | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+      +------------------------------------

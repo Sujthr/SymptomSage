@@ -1,0 +1,189 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ 
+█████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ 
+████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   
+██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   
+██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║ 
+██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝ 
+╚═╝ ╚═════╝ ╚══════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  AI-Powered Medical Symptoms Knowledge Base                                 │
+│  52 indexed medical condition documents · FAISS vector retrieval · Gemini   │
+│  multi-key rotation                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+──────────────────────────────── Run e21a4b4e ─────────────────────────────────
+┌──────────────────────────────── User Query ─────────────────────────────────┐
+│  Convert 100 US dollars to British pounds and Japanese yen. Show me the     │
+│  current exchange rates.                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+2026-05-30 05:02:05,292 [INFO] mcp.server.lowlevel.server: Processing request of type ListToolsRequest
+  🔌 MCP server loaded 14 tools: ['web_search', 'fetch_url', 'get_time', 
+'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 
+'edit_file', 'index_document', 'search_knowledge', 'index_url', 'index_pdf', 
+'add_disclaimer']
+
+─── Iteration 1 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:c33b1827     Fetch current exchange rates for USD to GBP and      │
+│                        USD to JPY                                           │
+│   ○     g:a4797a35     Calculate conversion of 100 USD to GBP and JPY       │
+│                        using rates and provide answer with medical          │
+│                        disclaimer                                           │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: web_search({"max_results": 3, "query": "USD to GBP 
+and USD to JPY current exchange rate"})
+2026-05-30 05:03:09,279 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:03:09,279 [INFO] symptomsage.mcp: web_search: query='USD to GBP and USD to JPY current exchange rate' max_results=3
+2026-05-30 05:03:10,112 [INFO] primp: response: https://grokipedia.com/api/typeahead?query=USD+to+GBP+and+USD+to+JPY+current+exchange+rate&limit=1 200
+2026-05-30 05:03:10,318 [INFO] primp: response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=USD%20to%20GBP%20and%20USD%20to%20JPY%20current%20exchange%20rate 200
+2026-05-30 05:03:11,144 [INFO] primp: response: https://search.brave.com/search?q=USD+to+GBP+and+USD+to+JPY+current+exchange+rate&source=web 200
+2026-05-30 05:03:11,202 [INFO] symptomsage.mcp: web_search: DDG returned 3 results
+  ⚡ Action     → {   "title": "USDJPY-GBPJPY US Dollar vs Japanese Yen-Great 
+Britain Pound vs Japanese Yen USD-GBP Correlation | Myfxbook",   "url": 
+"https://www.myfxbook.com/fo...
+
+─── Iteration 2 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:c33b1827     Fetch current exchange rates for USD to GBP and      │
+│                        USD to JPY                                           │
+│   ○     g:a4797a35     Calculate conversion of 100 USD to GBP and JPY       │
+│                        using rates and provide answer with medical          │
+│                        disclaimer                                           │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: currency_convert({"amount": 100, "from_currency": 
+"USD", "to_currency": "GBP"})
+2026-05-30 05:03:52,013 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:03:53,019 [INFO] httpx: HTTP Request: GET https://api.frankfurter.dev/v1/latest?amount=100.0&base=USD&symbols=GBP "HTTP/1.1 200 OK"
+  ⚡ Action     → {   "amount": 100.0,   "from": "USD",   "to": "GBP",   
+"rate": 0.74476,   "converted": 74.476,   "date": "2026-05-29",   "source": 
+"frankfurter.dev" }
+
+─── Iteration 3 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:32ac26da     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: currency_convert({"amount": 100, "from_currency": 
+"USD", "to_currency": "JPY"})
+2026-05-30 05:04:36,432 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:04:37,389 [INFO] httpx: HTTP Request: GET https://api.frankfurter.dev/v1/latest?amount=100.0&base=USD&symbols=JPY "HTTP/1.1 200 OK"
+  ⚡ Action     → {   "amount": 100.0,   "from": "USD",   "to": "JPY",   
+"rate": 159.27,   "converted": 15927,   "date": "2026-05-29",   "source": 
+"frankfurter.dev" }
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+
+─── Iteration 4 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:d2f55dbe     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────── Decision — Answer ─────────────────────────────┐
+│ 100 US dollars converts to approximately 74.48 British pounds at an         │
+│ exchange rate of 0.74476 GBP per USD.                                       │
+│ The same amount converts to about 15,927 Japanese yen at a rate of 159.27   │
+│ JPY per USD.                                                                │
+│ These rates are based on data from Frankfurter.dev as of 2026-05-29.        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+─── Iteration 5 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:177175d8     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  🔧 Decision   TOOL_CALL: add_disclaimer({"text": "Based on the latest data, 
+100 US dollars converts to approximately 74.48 British pounds at)
+2026-05-30 05:06:39,434 [INFO] mcp.server.lowlevel.server: Processing request of type CallToolRequest
+2026-05-30 05:06:39,434 [INFO] symptomsage.mcp: add_disclaimer: prepending medical disclaimer
+  ⚡ Action     → ⚕ MEDICAL DISCLAIMER: The following information is for 
+educational purposes only and does not constitute medical advice, diagnosis, or
+treatment. The conditions...
+
+─── Iteration 6 ────────────────────────────────────────────────────────────
+[memory] embedding failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8107/v1/embed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); item written without vector
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:3fef792b     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────── Decision — Answer ─────────────────────────────┐
+│ 100 US dollars converts to approximately 74.48 British pounds, based on an  │
+│ exchange rate of 0.74476 GBP per USD.                                       │
+│ The same amount converts to approximately 15,927 Japanese yen, using an     │
+│ exchange rate of 159.27 JPY per USD.                                        │
+│ These rates are current as of May 29, 2026.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+─── Iteration 7 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ○     g:cd3caffe     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────── Decision — Answer ─────────────────────────────┐
+│ 100 US dollars converts to approximately 74.48 British pounds, based on an  │
+│ exchange rate of 0.74476 GBP per USD.                                       │
+│ The same amount converts to approximately 15,927 Japanese yen, using an     │
+│ exchange rate of 159.27 JPY per USD.                                        │
+│ These rates are sourced from the Frankfurter API and are current as of      │
+│ 202...                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+─── Iteration 8 ────────────────────────────────────────────────────────────
+  🧠 Memory    8 hits retrieved
+┌──────────────────────────── Perception — Goals ─────────────────────────────┐
+│                                                                             │
+│   ✓     g:cd3caffe     Convert 100 US dollars to British pounds and         │
+│                        Japanese yen. Show me the current exchange rates.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  All 1 goals satisfied
+
+──────────────────────────────── Final Answer ─────────────────────────────────
+┌─────────────────────────── SymptomSage Response ────────────────────────────┐
+│                                                                             │
+│  100 US dollars converts to approximately 74.48 British pounds, based on    │
+│  an exchange rate of 0.74476 GBP per USD.                                   │
+│  The same amount converts to approximately 15,927 Japanese yen, using an    │
+│  exchange rate of 159.27 JPY per USD.                                       │
+│  These rates are sourced from the Frankfurter API and are current as of     │
+│  2026-05-29.                                                                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚕  MEDICAL DISCLAIMER: This information is for educational purposes only    │
+│ and does not constitute medical advice, diagnosis, or treatment. Always     │
+│ consult a qualified healthcare professional for personal medical concerns.  │
+└─────────────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,83 @@
+
+  ███████╗██╗   ██╗███╗   ███╗██████╗ ████████╗ ██████╗ ███╗   ███╗███████╗ █████╗  ██████╗ ███████╗
+  ██╔════╝╚██╗ ██╔╝████╗ ████║██╔══██╗╚══██╔══╝██╔═══██╗████╗ ████║██╔════╝██╔══██╗██╔════╝ ██╔════╝
+  ███████╗ ╚████╔╝ ██╔████╔██║██████╔╝   ██║   ██║   ██║██╔████╔██║███████╗███████║██║  ███╗█████╗
+  ╚════██║  ╚██╔╝  ██║╚██╔╝██║██╔═══╝    ██║   ██║   ██║██║╚██╔╝██║╚════██║██╔══██║██║   ██║██╔══╝
+  ███████║   ██║   ██║ ╚═╝ ██║██║        ██║   ╚██████╔╝██║ ╚═╝ ██║███████║██║  ██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝     ╚═╝╚═╝        ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+
+================================================================================
+  NO-CORPUS COMPARISON — Custom Query 1: Sleep Disorder (Plain Language)
+================================================================================
+
+PURPOSE
+-------
+This file documents what SymptomSage returns WITHOUT the indexed 53-document
+medical knowledge base. The agent falls back to general LLM training data.
+
+QUERY
+-----
+  I keep waking up around 3 AM and cannot fall back asleep. I feel
+  tired all day but get a second wind in the evening. What conditions
+  in your knowledge base could explain this?
+
+WITHOUT CORPUS — Expected Behaviour
+------------------------------------
+When the FAISS index contains no indexed corpus documents:
+
+1. search_knowledge returns [] (empty result set)
+2. memory.read() returns only past user-query snippets, not condition chunks
+3. decision.next_step answers from LLM training data only
+
+Typical LLM-only response (no indexed corpus):
+
+  "Waking at 3 AM can be associated with:
+   - Stress and anxiety
+   - Sleep apnoea
+   - Depression
+   - Nocturia (frequent urination)
+   - Caffeine or alcohol intake
+
+   The 'second wind' in the evening may suggest a circadian rhythm issue.
+   Please consult a doctor for a proper evaluation."
+
+WHY THIS IS INSUFFICIENT
+------------------------
+- Generic list from training data, no specific clinical details
+- No reference to specific symptom clusters (hyperarousal, REM disruption)
+- No distinction between Sleep-Onset Insomnia and Early-Morning Awakening
+- No link to comorbid conditions (Anxiety Disorder → sleep disruption)
+- No drug class information (sleep aids, CBT-i mention)
+
+WITH CORPUS — What SymptomSage Actually Returns
+------------------------------------------------
+See file: 1_sleep_with_corpus.txt
+
+Key evidence from that trace:
+  - search_knowledge called with semantically translated query:
+    "early morning awakening difficulty returning to sleep daytime fatigue
+     evening energy surge"
+  - 10 indexed chunks retrieved from:
+    - condition_sleep_onset_insomnia.md
+    - condition_sleep_apnoea.md
+    - condition_anxiety_disorder.md
+    - symptom_cluster_sleep_mood.md
+  - Specific clinical terminology used in response
+  - Conditions linked to patient's exact symptom pattern
+
+RETRIEVAL DELTA
+---------------
+Keyword overlap for user phrase "waking up at 3 AM":
+  - condition_sleep_onset_insomnia.md → 0 keyword matches (uses "early awakenings")
+  - condition_sleep_apnoea.md → 0 keyword matches (uses "nocturnal arousals")
+  - symptom_cluster_sleep_mood.md → 0 keyword matches
+
+  Vector similarity (semantic) retrieves these at ~0.82 cosine similarity.
+  Keyword search returns zero matches → without vector RAG, these articles
+  are invisible to the agent.
+
+================================================================================
+⚕ MEDICAL DISCLAIMER: This information is for educational purposes only and
+does not constitute medical advice, diagnosis, or treatment. Always consult a
+qualified healthcare professional for personal medical concerns.
+================================================================================

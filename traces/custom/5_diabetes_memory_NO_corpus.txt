@@ -1,0 +1,68 @@
+
+================================================================================
+  NO-CORPUS COMPARISON — Custom Query 5: Type 2 Diabetes + Lactose (Memory)
+================================================================================
+
+QUERY (2 runs)
+--------------
+  Run 1: I have been diagnosed with Type 2 Diabetes and I am lactose
+         intolerant. Remember both conditions.
+
+  Run 2: Given my conditions, which other conditions in your knowledge
+         base am I statistically at higher risk for, and are there any
+         dietary warnings I should know about?
+
+WITHOUT CORPUS — Expected Behaviour
+------------------------------------
+
+RUN 1: Remember conditions
+  Agent stores: "user has Type 2 Diabetes and lactose intolerance"
+  Without corpus indexing, memory stores raw text without embeddings.
+  FAISS retrieval in Run 2 would fail (no vector embeddings for corpus chunks).
+
+RUN 2: Query comorbidities
+  memory.read("Type 2 Diabetes lactose intolerant") →
+    With corpus: returns condition_type2_diabetes.md chunks + related conditions
+    Without corpus: returns only the user's stored fact from Run 1
+
+  LLM-only response in Run 2:
+    "With Type 2 Diabetes and lactose intolerance:
+     - Higher risk: cardiovascular disease, kidney disease, neuropathy,
+       retinopathy (complications of diabetes)
+     - Dietary: avoid dairy, use lactase supplements, limit refined carbs
+     - General medical advice only, not from any specific knowledge base."
+
+WHY THIS IS INSUFFICIENT
+------------------------
+Run 2 WITHOUT corpus:
+  - Cannot reference condition_hypertension.md (T2D-HTN comorbidity stats)
+  - Cannot reference condition_chronic_kidney_disease.md (diabetic nephropathy)
+  - Cannot reference condition_high_cholesterol.md (T2D-dyslipidemia link)
+  - Cannot reference condition_lactose_intolerance.md for calcium alternatives
+  - Cannot say "the knowledge base shows X% comorbidity" because there is
+    no indexed corpus to retrieve comorbidity data from
+
+WITH CORPUS — Expected Behaviour
+----------------------------------
+See file: 5_diabetes_memory_with_corpus_run1.txt and
+         5_diabetes_memory_with_corpus_run2.txt (if available)
+
+Run 1:
+  - memory.remember("I have Type 2 Diabetes and am lactose intolerant")
+  - Stored as fact with vector embedding
+
+Run 2:
+  - memory.read retrieves the stored user fact PLUS corpus chunks about T2D
+    and lactose intolerance from the 53-document knowledge base
+  - search_knowledge("Type 2 Diabetes comorbidity risk factors", k=10)
+    returns chunks from:
+      condition_type2_diabetes.md (hypertension 60%, dyslipidemia 70%)
+      condition_hypertension.md (T2D as risk factor)
+      condition_high_cholesterol.md (insulin resistance link)
+      condition_chronic_kidney_disease.md (diabetic nephropathy)
+  - search_knowledge("lactose intolerance calcium alternatives dietary", k=5)
+    returns drug_class_probiotics.md (lactase enzymes, dairy-free options)
+
+================================================================================
+⚕ MEDICAL DISCLAIMER: Educational purposes only. Not medical advice.
+================================================================================
