@@ -56,3 +56,38 @@ desktop.ini
 *.tmp
 *.bak
 .claude/
+
+# --- added by claude-git-sync ---
+node_modules/
+*.pyc
+out/
+.next/
+.nuxt/
+.cache/
+# secrets (never commit)
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.credentials
+credentials.json
+serviceAccount*.json
+.npmrc
+.pypirc
+*.tfstate
+*.tfstate.*
+# re-include template/sample files (these negations must stay last)
+!*.example
+!*.sample
+!*.template
+!*.dist
+!*.tpl
